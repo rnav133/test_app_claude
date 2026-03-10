@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Gestión Personal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' },
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-full bg-gray-50 font-sans">
+
+  <!-- Sidebar + Main layout -->
+  <div class="flex h-full">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col shadow-sm">
+      <!-- Logo -->
+      <div class="px-6 py-5 border-b border-gray-100">
+        <h1 class="text-xl font-bold text-gray-900">Mi Espacio</h1>
+        <p class="text-xs text-gray-400 mt-0.5">Gestión Personal</p>
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-50 text-primary-700 font-medium text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Inicio
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          Tareas
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Calendario
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Progreso
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          Notas
+        </a>
+      </nav>
+
+      <!-- User -->
+      <div class="px-4 py-4 border-t border-gray-100">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-sm font-semibold">R</div>
+          <div>
+            <p class="text-sm font-medium text-gray-800">Rafan</p>
+            <p class="text-xs text-gray-400">Ver perfil</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="flex-1 overflow-y-auto">
+
+      <!-- Top bar -->
+      <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-900">Buen día, Rafan 👋</h2>
+          <p class="text-sm text-gray-400">Martes, 10 de marzo de 2026</p>
+        </div>
+        <button class="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Nueva tarea
+        </button>
+      </header>
+
+      <!-- Dashboard -->
+      <div class="px-8 py-6 space-y-6">
+
+        <!-- Stats cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
+            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Tareas hoy</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">8</p>
+            <p class="text-xs text-green-600 mt-1">↑ 2 nuevas</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
+            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Completadas</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">5</p>
+            <p class="text-xs text-gray-400 mt-1">62% del total</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
+            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">En progreso</p>
+            <p class="text-3xl font-bold text-primary-600 mt-1">2</p>
+            <p class="text-xs text-gray-400 mt-1">Activas ahora</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
+            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Racha actual</p>
+            <p class="text-3xl font-bold text-amber-500 mt-1">7 🔥</p>
+            <p class="text-xs text-gray-400 mt-1">días seguidos</p>
+          </div>
+        </div>
+
+        <!-- Tasks + Quick add -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- Task list -->
+          <div class="lg:col-span-2 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+              <h3 class="font-semibold text-gray-900">Tareas pendientes</h3>
+              <a href="#" class="text-xs text-primary-600 hover:underline">Ver todas</a>
+            </div>
+            <ul class="divide-y divide-gray-50">
+              <!-- Task item -->
+              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
+                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-800 truncate">Revisar correos de trabajo</p>
+                  <p class="text-xs text-gray-400">Hoy · 9:00 AM</p>
+                </div>
+                <span class="text-xs bg-red-50 text-red-600 font-medium px-2 py-0.5 rounded-full">Urgente</span>
+              </li>
+              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
+                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-800 truncate">Leer 30 minutos</p>
+                  <p class="text-xs text-gray-400">Hoy · 8:00 PM</p>
+                </div>
+                <span class="text-xs bg-blue-50 text-blue-600 font-medium px-2 py-0.5 rounded-full">Personal</span>
+              </li>
+              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
+                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" checked />
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-400 truncate line-through">Ejercicio matutino</p>
+                  <p class="text-xs text-gray-300">Hoy · 7:00 AM</p>
+                </div>
+                <span class="text-xs bg-green-50 text-green-600 font-medium px-2 py-0.5 rounded-full">Listo</span>
+              </li>
+              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
+                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-800 truncate">Planificar semana</p>
+                  <p class="text-xs text-gray-400">Hoy · 6:00 PM</p>
+                </div>
+                <span class="text-xs bg-purple-50 text-purple-600 font-medium px-2 py-0.5 rounded-full">Trabajo</span>
+              </li>
+              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
+                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-800 truncate">Comprar víveres</p>
+                  <p class="text-xs text-gray-400">Hoy · 5:00 PM</p>
+                </div>
+                <span class="text-xs bg-amber-50 text-amber-600 font-medium px-2 py-0.5 rounded-full">Hogar</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right column -->
+          <div class="space-y-6">
+
+            <!-- Quick add -->
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+              <h3 class="font-semibold text-gray-900 mb-3">Agregar rápido</h3>
+              <input
+                type="text"
+                placeholder="¿Qué necesitas hacer?"
+                class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-400"
+              />
+              <div class="flex gap-2 mt-3">
+                <select class="flex-1 text-xs border border-gray-200 rounded-lg px-2 py-2 text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                  <option>Personal</option>
+                  <option>Trabajo</option>
+                  <option>Hogar</option>
+                </select>
+                <button class="bg-primary-600 hover:bg-primary-700 text-white text-xs font-medium px-4 py-2 rounded-lg transition-colors">
+                  Añadir
+                </button>
+              </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+              <h3 class="font-semibold text-gray-900 mb-4">Progreso semanal</h3>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs text-gray-500 mb-1">
+                    <span>Trabajo</span><span>70%</span>
+                  </div>
+                  <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-primary-500 rounded-full" style="width:70%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs text-gray-500 mb-1">
+                    <span>Personal</span><span>50%</span>
+                  </div>
+                  <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-purple-500 rounded-full" style="width:50%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs text-gray-500 mb-1">
+                    <span>Hogar</span><span>85%</span>
+                  </div>
+                  <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-amber-400 rounded-full" style="width:85%"></div></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
