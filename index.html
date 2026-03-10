@@ -19,48 +19,29 @@
 </head>
 <body class="h-full bg-gray-50 font-sans">
 
-  <!-- Sidebar + Main layout -->
   <div class="flex h-full">
 
     <!-- Sidebar -->
     <aside class="w-64 bg-white border-r border-gray-200 flex flex-col shadow-sm">
-      <!-- Logo -->
       <div class="px-6 py-5 border-b border-gray-100">
         <h1 class="text-xl font-bold text-gray-900">Mi Espacio</h1>
         <p class="text-xs text-gray-400 mt-0.5">Gestión Personal</p>
       </div>
 
-      <!-- Nav -->
+      <!-- Task lists -->
       <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
-        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-50 text-primary-700 font-medium text-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          Inicio
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-          Tareas
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          Calendario
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-          Progreso
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-          Notas
-        </a>
+        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide px-3 mb-2">Mis listas</p>
+        <div id="tasklist-nav">
+          <div class="px-3 py-2 text-xs text-gray-400">Cargando listas...</div>
+        </div>
       </nav>
 
-      <!-- User -->
       <div class="px-4 py-4 border-t border-gray-100">
         <div class="flex items-center gap-3">
           <div class="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-sm font-semibold">R</div>
           <div>
             <p class="text-sm font-medium text-gray-800">Rafan</p>
-            <p class="text-xs text-gray-400">Ver perfil</p>
+            <div id="auth-status" class="text-xs text-gray-400">Comprobando...</div>
           </div>
         </div>
       </div>
@@ -72,10 +53,10 @@
       <!-- Top bar -->
       <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
         <div>
-          <h2 class="text-lg font-semibold text-gray-900">Buen día, Rafan 👋</h2>
-          <p class="text-sm text-gray-400">Martes, 10 de marzo de 2026</p>
+          <h2 class="text-lg font-semibold text-gray-900" id="greeting">Cargando...</h2>
+          <p class="text-sm text-gray-400" id="current-date"></p>
         </div>
-        <button class="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+        <button onclick="openNewTaskModal()" class="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
           Nueva tarea
         </button>
@@ -84,27 +65,19 @@
       <!-- Dashboard -->
       <div class="px-8 py-6 space-y-6">
 
-        <!-- Stats cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Stats -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Tareas hoy</p>
-            <p class="text-3xl font-bold text-gray-900 mt-1">8</p>
-            <p class="text-xs text-green-600 mt-1">↑ 2 nuevas</p>
+            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Total tareas</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1" id="stat-total">—</p>
           </div>
           <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
             <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Completadas</p>
-            <p class="text-3xl font-bold text-gray-900 mt-1">5</p>
-            <p class="text-xs text-gray-400 mt-1">62% del total</p>
+            <p class="text-3xl font-bold text-green-600 mt-1" id="stat-completed">—</p>
           </div>
           <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">En progreso</p>
-            <p class="text-3xl font-bold text-primary-600 mt-1">2</p>
-            <p class="text-xs text-gray-400 mt-1">Activas ahora</p>
-          </div>
-          <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Racha actual</p>
-            <p class="text-3xl font-bold text-amber-500 mt-1">7 🔥</p>
-            <p class="text-xs text-gray-400 mt-1">días seguidos</p>
+            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Pendientes</p>
+            <p class="text-3xl font-bold text-primary-600 mt-1" id="stat-pending">—</p>
           </div>
         </div>
 
@@ -114,51 +87,14 @@
           <!-- Task list -->
           <div class="lg:col-span-2 bg-white rounded-xl border border-gray-100 shadow-sm">
             <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-              <h3 class="font-semibold text-gray-900">Tareas pendientes</h3>
-              <a href="#" class="text-xs text-primary-600 hover:underline">Ver todas</a>
+              <h3 class="font-semibold text-gray-900" id="tasklist-title">Tareas</h3>
+              <label class="flex items-center gap-2 text-xs text-gray-500 cursor-pointer">
+                <input type="checkbox" id="show-completed" class="rounded" onchange="renderTasks()">
+                Mostrar completadas
+              </label>
             </div>
-            <ul class="divide-y divide-gray-50">
-              <!-- Task item -->
-              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
-                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" />
-                <div class="flex-1 min-w-0">
-                  <p class="text-sm font-medium text-gray-800 truncate">Revisar correos de trabajo</p>
-                  <p class="text-xs text-gray-400">Hoy · 9:00 AM</p>
-                </div>
-                <span class="text-xs bg-red-50 text-red-600 font-medium px-2 py-0.5 rounded-full">Urgente</span>
-              </li>
-              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
-                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" />
-                <div class="flex-1 min-w-0">
-                  <p class="text-sm font-medium text-gray-800 truncate">Leer 30 minutos</p>
-                  <p class="text-xs text-gray-400">Hoy · 8:00 PM</p>
-                </div>
-                <span class="text-xs bg-blue-50 text-blue-600 font-medium px-2 py-0.5 rounded-full">Personal</span>
-              </li>
-              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
-                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" checked />
-                <div class="flex-1 min-w-0">
-                  <p class="text-sm font-medium text-gray-400 truncate line-through">Ejercicio matutino</p>
-                  <p class="text-xs text-gray-300">Hoy · 7:00 AM</p>
-                </div>
-                <span class="text-xs bg-green-50 text-green-600 font-medium px-2 py-0.5 rounded-full">Listo</span>
-              </li>
-              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
-                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" />
-                <div class="flex-1 min-w-0">
-                  <p class="text-sm font-medium text-gray-800 truncate">Planificar semana</p>
-                  <p class="text-xs text-gray-400">Hoy · 6:00 PM</p>
-                </div>
-                <span class="text-xs bg-purple-50 text-purple-600 font-medium px-2 py-0.5 rounded-full">Trabajo</span>
-              </li>
-              <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors">
-                <input type="checkbox" class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer" />
-                <div class="flex-1 min-w-0">
-                  <p class="text-sm font-medium text-gray-800 truncate">Comprar víveres</p>
-                  <p class="text-xs text-gray-400">Hoy · 5:00 PM</p>
-                </div>
-                <span class="text-xs bg-amber-50 text-amber-600 font-medium px-2 py-0.5 rounded-full">Hogar</span>
-              </li>
+            <ul id="task-list" class="divide-y divide-gray-50 min-h-[80px]">
+              <li class="px-6 py-8 text-center text-sm text-gray-400">Cargando tareas...</li>
             </ul>
           </div>
 
@@ -169,44 +105,23 @@
             <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
               <h3 class="font-semibold text-gray-900 mb-3">Agregar rápido</h3>
               <input
+                id="quick-task-input"
                 type="text"
                 placeholder="¿Qué necesitas hacer?"
+                onkeydown="if(event.key==='Enter') quickAddTask()"
                 class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-400"
               />
-              <div class="flex gap-2 mt-3">
-                <select class="flex-1 text-xs border border-gray-200 rounded-lg px-2 py-2 text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-500">
-                  <option>Personal</option>
-                  <option>Trabajo</option>
-                  <option>Hogar</option>
-                </select>
-                <button class="bg-primary-600 hover:bg-primary-700 text-white text-xs font-medium px-4 py-2 rounded-lg transition-colors">
-                  Añadir
-                </button>
-              </div>
+              <button onclick="quickAddTask()" class="mt-3 w-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">
+                Añadir a lista activa
+              </button>
+              <p id="quick-add-msg" class="text-xs text-center mt-2 hidden"></p>
             </div>
 
-            <!-- Progress -->
+            <!-- Lists summary -->
             <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
-              <h3 class="font-semibold text-gray-900 mb-4">Progreso semanal</h3>
-              <div class="space-y-3">
-                <div>
-                  <div class="flex justify-between text-xs text-gray-500 mb-1">
-                    <span>Trabajo</span><span>70%</span>
-                  </div>
-                  <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-primary-500 rounded-full" style="width:70%"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs text-gray-500 mb-1">
-                    <span>Personal</span><span>50%</span>
-                  </div>
-                  <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-purple-500 rounded-full" style="width:50%"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs text-gray-500 mb-1">
-                    <span>Hogar</span><span>85%</span>
-                  </div>
-                  <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-amber-400 rounded-full" style="width:85%"></div></div>
-                </div>
+              <h3 class="font-semibold text-gray-900 mb-4">Mis listas</h3>
+              <div id="lists-summary" class="space-y-3">
+                <p class="text-xs text-gray-400">Cargando...</p>
               </div>
             </div>
 
@@ -216,6 +131,374 @@
       </div>
     </main>
   </div>
+
+  <!-- New task modal -->
+  <div id="modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4 p-6">
+      <h3 class="font-semibold text-gray-900 text-lg mb-4">Nueva tarea</h3>
+      <div class="space-y-3">
+        <input id="modal-title" type="text" placeholder="Título de la tarea"
+          class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 placeholder-gray-400" />
+        <textarea id="modal-notes" placeholder="Notas (opcional)" rows="3"
+          class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 placeholder-gray-400 resize-none"></textarea>
+        <select id="modal-list"
+          class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 text-gray-600">
+        </select>
+      </div>
+      <div class="flex gap-3 mt-5">
+        <button onclick="closeModal()" class="flex-1 border border-gray-200 text-gray-600 text-sm font-medium py-2 rounded-lg hover:bg-gray-50 transition-colors">
+          Cancelar
+        </button>
+        <button onclick="createTask()" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">
+          Crear tarea
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = '';
+    const PAGE_SIZE = 20;
+    let taskLists = [];
+    let allTasks = [];
+    let activeListId = '@default';
+    let activeListTitle = 'Inbox';
+    let pageTokens = [null];   // pageTokens[0] = null (page 1), [1] = token for page 2, ...
+    let currentPage = 0;       // index into pageTokens
+    let nextPageToken = null;
+
+    // ── Init ────────────────────────────────────────────────────────────────
+
+    async function init() {
+      setGreeting();
+      setDate();
+      await checkAuth();
+      await loadTaskLists();
+      await loadTasks(activeListId);
+    }
+
+    function setGreeting() {
+      const h = new Date().getHours();
+      const g = h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+      document.getElementById('greeting').textContent = `${g}, Rafan 👋`;
+    }
+
+    function setDate() {
+      const d = new Date();
+      document.getElementById('current-date').textContent = d.toLocaleDateString('es-ES', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+    }
+
+    async function checkAuth() {
+      try {
+        const res = await fetch(`${API}/auth/status`);
+        const data = await res.json();
+        const el = document.getElementById('auth-status');
+        if (data.authenticated) {
+          el.textContent = 'Conectado con Google';
+          el.classList.add('text-green-500');
+        } else {
+          el.innerHTML = '<a href="http://localhost:3000/auth/login" class="text-primary-600 hover:underline">Conectar Google</a>';
+        }
+      } catch { }
+    }
+
+    // ── Task Lists ──────────────────────────────────────────────────────────
+
+    async function loadTaskLists() {
+      try {
+        const res = await fetch(`${API}/tasklists`);
+        taskLists = await res.json();
+        renderTasklistNav();
+        renderModalSelect();
+        renderListsSummary();
+      } catch (e) {
+        document.getElementById('tasklist-nav').innerHTML =
+          '<div class="px-3 py-2 text-xs text-red-400">Error cargando listas</div>';
+      }
+    }
+
+    function renderTasklistNav() {
+      const nav = document.getElementById('tasklist-nav');
+      nav.innerHTML = taskLists.map(list => `
+        <button onclick="selectList('${list.id}', '${escHtml(list.title)}')"
+          id="nav-${list.id}"
+          class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-sm transition-colors
+            ${list.id === activeListId ? 'bg-primary-50 text-primary-700 font-medium' : 'text-gray-600 hover:bg-gray-100'}">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+          <span class="truncate">${escHtml(list.title)}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderModalSelect() {
+      const sel = document.getElementById('modal-list');
+      sel.innerHTML = taskLists.map(l =>
+        `<option value="${l.id}">${escHtml(l.title)}</option>`
+      ).join('');
+    }
+
+    async function renderListsSummary() {
+      const container = document.getElementById('lists-summary');
+      container.innerHTML = '<p class="text-xs text-gray-400">Cargando...</p>';
+      try {
+        const results = await Promise.all(
+          taskLists.map(l => fetch(`${API}/tasks?tasklist_id=${l.id}`).then(r => r.json()))
+        );
+        container.innerHTML = taskLists.map((list, i) => {
+          const raw = results[i];
+          const tasks = Array.isArray(raw) ? raw : (raw.items || []);
+          const total = tasks.length;
+          const done = tasks.filter(t => t.status === 'completed').length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+          const colors = ['bg-primary-500', 'bg-purple-500', 'bg-amber-400', 'bg-green-500', 'bg-red-400'];
+          const color = colors[i % colors.length];
+          return `
+            <div>
+              <div class="flex justify-between text-xs text-gray-500 mb-1">
+                <span class="truncate max-w-[130px]">${escHtml(list.title)}</span>
+                <span>${done}/${total}</span>
+              </div>
+              <div class="h-2 bg-gray-100 rounded-full">
+                <div class="h-2 ${color} rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+      } catch {
+        container.innerHTML = '<p class="text-xs text-red-400">Error cargando</p>';
+      }
+    }
+
+    async function selectList(id, title) {
+      activeListId = id;
+      activeListTitle = title;
+      pageTokens = [null];
+      currentPage = 0;
+      nextPageToken = null;
+      renderTasklistNav();
+      document.getElementById('tasklist-title').textContent = title;
+      await loadTasks(id, 0);
+    }
+
+    // ── Tasks ───────────────────────────────────────────────────────────────
+
+    async function loadTasks(listId, pageIndex = 0) {
+      document.getElementById('task-list').innerHTML =
+        '<li class="px-6 py-8 text-center text-sm text-gray-400">Cargando...</li>';
+      currentPage = pageIndex;
+      const token = pageTokens[pageIndex];
+      const url = `${API}/tasks?tasklist_id=${listId}&max_results=${PAGE_SIZE}${token ? `&page_token=${token}` : ''}`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        // Support both array (old) and {items, nextPageToken} (new) format
+        if (Array.isArray(data)) {
+          allTasks = data;
+          nextPageToken = null;
+        } else {
+          allTasks = data.items || [];
+          nextPageToken = data.nextPageToken || null;
+        }
+        // Store the next page token if we haven't seen it yet
+        if (nextPageToken && pageTokens.length <= pageIndex + 1) {
+          pageTokens.push(nextPageToken);
+        }
+        renderTasks();
+        updateStats();
+        renderPagination();
+      } catch {
+        document.getElementById('task-list').innerHTML =
+          '<li class="px-6 py-8 text-center text-sm text-red-400">Error cargando tareas</li>';
+      }
+    }
+
+    function renderPagination() {
+      const existing = document.getElementById('pagination');
+      if (existing) existing.remove();
+
+      const hasPrev = currentPage > 0;
+      const hasNext = !!nextPageToken;
+      if (!hasPrev && !hasNext) return;
+
+      const ul = document.getElementById('task-list');
+      const div = document.createElement('li');
+      div.id = 'pagination';
+      div.className = 'flex items-center justify-between px-6 py-3 border-t border-gray-100 bg-gray-50 rounded-b-xl';
+      div.innerHTML = `
+        <button onclick="loadTasks('${activeListId}', ${currentPage - 1})"
+          class="text-sm px-3 py-1 rounded-lg border border-gray-200 text-gray-600 hover:bg-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          ${hasPrev ? '' : 'disabled'}>
+          ← Anterior
+        </button>
+        <span class="text-xs text-gray-400">Página ${currentPage + 1}</span>
+        <button onclick="loadTasks('${activeListId}', ${currentPage + 1})"
+          class="text-sm px-3 py-1 rounded-lg border border-gray-200 text-gray-600 hover:bg-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          ${hasNext ? '' : 'disabled'}>
+          Siguiente →
+        </button>
+      `;
+      ul.appendChild(div);
+    }
+
+    function renderTasks() {
+      const showCompleted = document.getElementById('show-completed').checked;
+      const tasks = allTasks.filter(t => showCompleted || t.status !== 'completed');
+
+      if (tasks.length === 0) {
+        document.getElementById('task-list').innerHTML =
+          `<li class="px-6 py-8 text-center text-sm text-gray-400">
+            ${allTasks.length === 0 ? 'No hay tareas en esta lista' : 'Todas las tareas están completadas'}
+          </li>`;
+        return;
+      }
+
+      document.getElementById('task-list').innerHTML = tasks.map(task => {
+        const done = task.status === 'completed';
+        const due = task.due ? new Date(task.due).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) : '';
+        return `
+          <li class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors group">
+            <input type="checkbox" ${done ? 'checked' : ''}
+              onchange="toggleTask('${task.id}')"
+              class="w-4 h-4 rounded text-primary-600 border-gray-300 cursor-pointer flex-shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium truncate ${done ? 'line-through text-gray-400' : 'text-gray-800'}">
+                ${escHtml(task.title || '(sin título)')}
+              </p>
+              ${task.notes ? `<p class="text-xs text-gray-400 truncate">${escHtml(task.notes)}</p>` : ''}
+              ${due ? `<p class="text-xs text-gray-400">${due}</p>` : ''}
+            </div>
+            <button onclick="deleteTask('${task.id}')"
+              class="opacity-0 group-hover:opacity-100 text-gray-300 hover:text-red-400 transition-all flex-shrink-0"
+              title="Eliminar">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </li>`;
+      }).join('');
+    }
+
+    function updateStats() {
+      const total = allTasks.length;
+      const completed = allTasks.filter(t => t.status === 'completed').length;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-completed').textContent = completed;
+      document.getElementById('stat-pending').textContent = total - completed;
+    }
+
+    async function toggleTask(taskId) {
+      const task = allTasks.find(t => t.id === taskId);
+      if (!task) return;
+      const newStatus = task.status === 'completed' ? 'needsAction' : 'completed';
+      try {
+        await fetch(`${API}/tasks/${taskId}?tasklist_id=${activeListId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus, ...(newStatus === 'needsAction' ? { completed: null } : {}) }),
+        });
+        task.status = newStatus;
+        renderTasks();
+        updateStats();
+        renderListsSummary();
+      } catch { }
+    }
+
+    async function deleteTask(taskId) {
+      if (!confirm('¿Eliminar esta tarea?')) return;
+      try {
+        await fetch(`${API}/tasks/${taskId}?tasklist_id=${activeListId}`, { method: 'DELETE' });
+        allTasks = allTasks.filter(t => t.id !== taskId);
+        renderTasks();
+        updateStats();
+        renderListsSummary();
+      } catch { }
+    }
+
+    // ── Create task ─────────────────────────────────────────────────────────
+
+    async function quickAddTask() {
+      const input = document.getElementById('quick-task-input');
+      const msg = document.getElementById('quick-add-msg');
+      const title = input.value.trim();
+      if (!title) return;
+      try {
+        const res = await fetch(`${API}/tasks?tasklist_id=${activeListId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title }),
+        });
+        const task = await res.json();
+        allTasks.unshift(task);
+        input.value = '';
+        renderTasks();
+        updateStats();
+        renderListsSummary();
+        msg.textContent = 'Tarea añadida';
+        msg.className = 'text-xs text-center mt-2 text-green-500';
+        setTimeout(() => msg.classList.add('hidden'), 2000);
+      } catch {
+        msg.textContent = 'Error al añadir';
+        msg.className = 'text-xs text-center mt-2 text-red-400';
+      }
+    }
+
+    function openNewTaskModal() {
+      document.getElementById('modal-title').value = '';
+      document.getElementById('modal-notes').value = '';
+      // Pre-select active list
+      const sel = document.getElementById('modal-list');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === activeListId) { sel.selectedIndex = i; break; }
+      }
+      document.getElementById('modal').classList.remove('hidden');
+      document.getElementById('modal-title').focus();
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    async function createTask() {
+      const title = document.getElementById('modal-title').value.trim();
+      const notes = document.getElementById('modal-notes').value.trim();
+      const listId = document.getElementById('modal-list').value;
+      if (!title) return;
+      try {
+        const res = await fetch(`${API}/tasks?tasklist_id=${listId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, notes }),
+        });
+        const task = await res.json();
+        if (listId === activeListId) {
+          allTasks.unshift(task);
+          renderTasks();
+          updateStats();
+        }
+        renderListsSummary();
+        closeModal();
+      } catch { }
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('modal').addEventListener('click', e => {
+      if (e.target === document.getElementById('modal')) closeModal();
+    });
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    init();
+  </script>
 
 </body>
 </html>

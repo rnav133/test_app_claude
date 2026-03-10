@@ -1,23 +1,45 @@
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse, JSONResponse
+from fastapi.responses import RedirectResponse, JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from google_auth_oauthlib.flow import Flow
 from googleapiclient.discovery import build
 from google.oauth2.credentials import Credentials
 from dotenv import load_dotenv
+from typing import Optional
+from pathlib import Path
+import json
 import os
 
 load_dotenv()
+
+CREDENTIALS_FILE = Path(__file__).parent / "saved_credentials.json"
+
+def save_credentials(creds: dict):
+    with open(CREDENTIALS_FILE, "w") as f:
+        json.dump(creds, f)
+
+def load_saved_credentials() -> Optional[dict]:
+    if CREDENTIALS_FILE.exists():
+        with open(CREDENTIALS_FILE, "r") as f:
+            return json.load(f)
 
 app = FastAPI(title="Personal App - Google Tasks API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5500", "http://127.0.0.1:5500", "null"],
+    allow_origins=["http://localhost:8000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+APP_DIR = Path(__file__).parent.parent
+app.mount("/static", StaticFiles(directory=str(APP_DIR)), name="static")
+
+@app.get("/")
+def serve_app():
+    return FileResponse(str(APP_DIR / "index.html"))
 
 SCOPES = ["https://www.googleapis.com/auth/tasks"]
 CLIENT_CONFIG = {
@@ -30,11 +52,11 @@ CLIENT_CONFIG = {
     }
 }
 
-# In-memory token store (single user, dev only)
-user_credentials: dict | None = None
+# Load saved credentials on startup
+user_credentials: Optional[dict] = load_saved_credentials()
 
 
-def get_flow(state: str | None = None) -> Flow:
+def get_flow(state: Optional[str] = None) -> Flow:
     flow = Flow.from_client_config(
         CLIENT_CONFIG,
         scopes=SCOPES,
@@ -80,7 +102,8 @@ def auth_callback(code: str, state: str):
         "client_secret": creds.client_secret,
         "scopes": list(creds.scopes),
     }
-    return JSONResponse({"message": "Autenticación exitosa. Ya puedes usar la API."})
+    save_credentials(user_credentials)
+    return RedirectResponse("http://localhost:8000/")
 
 
 @app.get("/auth/status")
@@ -102,15 +125,26 @@ def get_task_lists():
 # ── Tasks ─────────────────────────────────────────────────────────────────────
 
 @app.get("/tasks")
-def get_tasks(tasklist_id: str = "@default"):
-    """Get all tasks from a task list."""
+def get_tasks(
+    tasklist_id: str = "@default",
+    page_token: Optional[str] = None,
+    max_results: int = 20,
+):
+    """Get paginated tasks from a task list."""
     service = get_tasks_service()
-    result = service.tasks().list(
+    kwargs = dict(
         tasklist=tasklist_id,
         showCompleted=True,
         showHidden=True,
-    ).execute()
-    return result.get("items", [])
+        maxResults=max_results,
+    )
+    if page_token:
+        kwargs["pageToken"] = page_token
+    result = service.tasks().list(**kwargs).execute()
+    return {
+        "items": result.get("items", []),
+        "nextPageToken": result.get("nextPageToken"),
+    }
 
 
 @app.post("/tasks")
